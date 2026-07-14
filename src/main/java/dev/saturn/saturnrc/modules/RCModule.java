@@ -3,15 +3,10 @@ package dev.saturn.saturnrc.modules;
 import dev.saturn.saturnrc.SaturnRC;
 import dev.saturn.saturnrc.util.SocketClient;
 import dev.saturn.saturnrc.util.Utils;
-import meteordevelopment.meteorclient.events.render.Render3DEvent;
-import meteordevelopment.meteorclient.renderer.ShapeMode;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
-import meteordevelopment.orbit.EventHandler;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Box;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -119,7 +114,7 @@ public class RCModule extends Module {
     @Override
     public void onActivate() {
         assert mc.player != null;
-        final String playerName = mc.player.getName().getLiteralString();
+        final String playerName = mc.player.getName().getString();
 
         connectionThread = new Thread(() -> {
             try {

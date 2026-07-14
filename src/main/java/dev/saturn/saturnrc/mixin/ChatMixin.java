@@ -5,7 +5,7 @@ import dev.saturn.saturnrc.modules.RCModule;
 import dev.saturn.saturnrc.util.Utils;
 import meteordevelopment.meteorclient.systems.config.Config;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,10 +16,10 @@ import java.util.List;
 
 import static meteordevelopment.meteorclient.MeteorClient.mc;
 
-@Mixin(ClientPlayNetworkHandler.class)
+@Mixin(ClientPacketListener.class)
 public class ChatMixin {
-    @Inject(method = "sendChatMessage", at = @At("HEAD"), cancellable = true)
-    private void onSendChatMessage(String message, CallbackInfo ci) throws IOException {
+    @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)
+    private void onSendChat(String message, CallbackInfo ci) throws IOException {
         RCModule rcModule = Modules.get().get(RCModule.class);
         if(rcModule.socketClient == null) return;
 

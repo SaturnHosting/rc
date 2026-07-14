@@ -2,10 +2,10 @@ package dev.saturn.saturnrc.util;
 
 import dev.saturn.saturnrc.modules.RCModule;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-import net.minecraft.text.TextColor;
-import net.minecraft.util.Formatting;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 
 import java.awt.*;
 
@@ -38,44 +38,44 @@ public class Utils {
             message = parts.length > 1 ? parts[1] : "";
         }
 
-        MutableText prefixText = Text.literal(prefix + " ")
-            .styled(style -> style.withColor(prefixColor));
+        MutableComponent prefixText = Component.literal(prefix + " ")
+            .withStyle(style -> style.withColor(prefixColor));
 
-        MutableText nameText = Text.literal("");
+        MutableComponent nameText = Component.literal("");
         if (type == MessageType.MESSAGE) {
-            nameText = Text.literal(usernameFormat.replace("%username%", username) + " ")
-                .styled(style -> style.withColor(usernameColor));
+            nameText = Component.literal(usernameFormat.replace("%username%", username) + " ")
+                .withStyle(style -> style.withColor(usernameColor));
         }
 
-        MutableText typeText = Text.literal("");
+        MutableComponent typeText = Component.literal("");
         if (type == MessageType.ERROR) {
-            typeText = Text.literal("Error: ")
-                .styled(style -> style.withColor(Formatting.RED));
+            typeText = Component.literal("Error: ")
+                .withStyle(style -> style.withColor(ChatFormatting.RED));
         } else if (type == MessageType.WARNING) {
-            typeText = Text.literal("Warning: ")
-                .styled(style -> style.withColor(Formatting.YELLOW));
+            typeText = Component.literal("Warning: ")
+                .withStyle(style -> style.withColor(ChatFormatting.YELLOW));
         }
 
-        MutableText messageText = Text.literal(message);
+        MutableComponent messageText = Component.literal(message);
 
         switch(type) {
             case MESSAGE:
-                messageText.styled(style -> style.withColor(messageColor));
+                messageText.withStyle(style -> style.withColor(messageColor));
                 break;
             case ERROR:
-                messageText.styled(style -> style.withColor(Formatting.RED));
+                messageText.withStyle(style -> style.withColor(ChatFormatting.RED));
                 break;
             case WARNING:
-                messageText.styled(style -> style.withColor(Formatting.YELLOW));
+                messageText.withStyle(style -> style.withColor(ChatFormatting.YELLOW));
                 break;
             case INFO:
-                messageText.styled(style -> style.withColor(Formatting.GRAY));
+                messageText.withStyle(style -> style.withColor(ChatFormatting.GRAY));
                 break;
         }
 
-        MutableText finalMessage = prefixText.append(type == MessageType.MESSAGE ? nameText : typeText)
+        MutableComponent finalMessage = prefixText.append(type == MessageType.MESSAGE ? nameText : typeText)
             .append(messageText);
 
-        mc.player.sendMessage(finalMessage, false);
+        mc.execute(() -> mc.player.sendSystemMessage(finalMessage));
     }
 }

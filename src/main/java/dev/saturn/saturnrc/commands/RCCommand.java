@@ -4,7 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.saturn.saturnrc.modules.RCModule;
 import meteordevelopment.meteorclient.commands.Command;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import net.minecraft.command.CommandSource;
+import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 
 public class RCCommand extends Command {
     public RCCommand() {
@@ -14,7 +14,7 @@ public class RCCommand extends Command {
     public static boolean rcChatEnabled = true;
 
     @Override
-    public void build(LiteralArgumentBuilder<CommandSource> builder) {
+    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
         builder.then(literal("toggle").executes(context -> {
             RCModule module = Modules.get().get(RCModule.class);
 
